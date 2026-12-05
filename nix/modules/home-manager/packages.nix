@@ -3,19 +3,19 @@
   zigpkgs,
   ...
 }: let
-  zls-custom = pkgs.stdenv.mkDerivation {
-    pname = "zls";
-    version = "0.17.0";
-    src = pkgs.fetchurl {
-      url = "https://builds.zigtools.org/zls-x86_64-linux-0.17.0.tar.xz";
-      sha256 = "sha256-36RRThhogD/fKuVoMsiLnUAAlNcOprsTa1e8yRrxAlg=";
-    };
-    sourceRoot = ".";
-    installPhase = ''
-      mkdir -p $out/bin
-      mv zls $out/bin/
-    '';
-  };
+  # zls-custom = pkgs.stdenv.mkDerivation {
+  #   pname = "zls";
+  #   version = "0.17.0";
+  #   src = pkgs.fetchurl {
+  #     url = "https://builds.zigtools.org/zls-x86_64-linux-0.17.0.tar.xz";
+  #     sha256 = "sha256-36RRThhogD/fKuVoMsiLnUAAlNcOprsTa1e8yRrxAlg=";
+  #   };
+  #   sourceRoot = ".";
+  #   installPhase = ''
+  #     mkdir -p $out/bin
+  #     mv zls $out/bin/
+  #   '';
+  # };
 in {
   home.packages = with pkgs; [
     wget
@@ -56,8 +56,10 @@ in {
     ty # python lsp
     # pyright
 
-    zigpkgs."0.17.0"
-    zls-custom
+    # zigpkgs."0.17.0"
+    # zls-custom
+    zig_0_17
+    zls_0_17
     zig-zlint
 
     # Neovim
