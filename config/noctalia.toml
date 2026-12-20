@@ -86,9 +86,3 @@ clipboard_enabled = false
 
 [widget.clock]
 format = "{:%-I:%M %p} // {:%Y-%m-%d}"
-
-[widget.cpu]
-display = "text"
-
-[widget.ram]
-display = "text"
